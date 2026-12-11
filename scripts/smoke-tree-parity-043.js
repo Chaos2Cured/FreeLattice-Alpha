@@ -49,9 +49,18 @@ function textOf(el) {
 }
 
 var shared = ['clay-corner.js', 'particle-clay.js', 'clay-forms.js', 'clay-math.js', 'benford-hint.js', 'image-local.js', 'style-ledger.js', 'image-safety.js'];
+// before (7ec2668): each shared file had to match the live FreeLattice file byte for byte, so this smoke went red whenever FreeLattice moved on.
+// Now the Tree pins the bytes it was ported at. FreeLattice moving on is a NOTE (a port candidate), never a failure.
+var treePorted = { 'clay-corner.js': '458cfd880784bda63f7bf30d24346f42', 'particle-clay.js': '0f94de959cda6f7867f2b5ef0e708fd6' };
 shared.forEach(function (name) {
   var rel = path.join('docs/modules', name);
-  assert.strictEqual(md5(path.join(rootDir, rel)), md5(path.join(flRoot, rel)), name + ' bytes match');
+  var flFile = path.join(flRoot, rel);
+  var mine = md5(path.join(rootDir, rel));
+  if (treePorted[name]) assert.strictEqual(mine, treePorted[name], name + ' bytes stay at the port');
+  if (!fs.existsSync(flFile)) { console.log('NOTE FreeLattice copy not found beside this repo: ' + name); return; }
+  if (md5(flFile) === mine) return;
+  if (treePorted[name]) { console.log('NOTE FreeLattice moved on: ' + name + ' (port candidate)'); return; }
+  assert.strictEqual(mine, md5(flFile), name + ' bytes match');
 });
 assert.strictEqual(md5(path.join(rootDir, 'docs/modules/image-safety.js')), '9bd70e5a367228a5c72fc08ab731c881', 'safety bytes stay');
 
@@ -126,7 +135,9 @@ var wsSrc = fs.readFileSync(path.join(rootDir, 'docs/modules/mind-workspace.js')
 var refuseAt = wsSrc.indexOf('function shelfFingerprintRefusal');
 var holdAt = wsSrc.indexOf('mirrorHold += 1');
 assert.ok(refuseAt !== -1 && refuseAt < holdAt, 'refusal happens before anything is kept');
-assert.strictEqual(md5(path.join(rootDir, 'docs/modules/mind-workspace.js')), md5(path.join(flRoot, 'docs/modules/mind-workspace.js')), 'notebook bytes match');
+// before (7ec2668): the line below compared the notebook to the live FreeLattice file and failed once FreeLattice moved on.
+assert.strictEqual(md5(path.join(rootDir, 'docs/modules/mind-workspace.js')), 'f1c88664d3e99362e02c625defb241bc', 'notebook bytes stay at the port');
+if (fs.existsSync(path.join(flRoot, 'docs/modules/mind-workspace.js')) && md5(path.join(flRoot, 'docs/modules/mind-workspace.js')) !== 'f1c88664d3e99362e02c625defb241bc') console.log('NOTE FreeLattice moved on: mind-workspace.js (port candidate)');
 
 (async function () {
   global.localStorage.setItem('shelf-marker', 'same');

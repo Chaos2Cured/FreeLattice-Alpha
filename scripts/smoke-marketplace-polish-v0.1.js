@@ -32,7 +32,8 @@ function pin(rel, expect) {
 }
 
 pin('docs/modules/image-safety.js', '9bd70e5a367228a5c72fc08ab731c881');
-pin('docs/modules/particle-clay.js', '2da32883c514e4ad2a3cd8571e7a7b15');
+// before (7ec2668): the pin was 2da32883c514e4ad2a3cd8571e7a7b15, from before Clay voice and brush 1 (#143). It is now 0f94de959cda6f7867f2b5ef0e708fd6.
+pin('docs/modules/particle-clay.js', '0f94de959cda6f7867f2b5ef0e708fd6');
 pin('docs/modules/clay-math.js', '144c33cdd9583c7e3d77f3cca6460bb1');
 pin('docs/modules/clay-forms.js', 'dd193fa7b519d4c2a011a346d7993e5a');
 pin('docs/modules/mind-workspace.js', 'f1c88664d3e99362e02c625defb241bc');

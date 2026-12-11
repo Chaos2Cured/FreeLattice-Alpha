@@ -204,7 +204,8 @@ var locks = {
   'docs/modules/pool-knock.js': 'a0a72caad82c8e5cc34818d5e59eba2b',
   'docs/modules/fl-bridge.js': '3b5ef06849a142e50c78e7ba1e057980',
   'docs/modules/clay-math.js': '144c33cdd9583c7e3d77f3cca6460bb1',
-  'docs/modules/particle-clay.js': '2da32883c514e4ad2a3cd8571e7a7b15',
+  // before (7ec2668): the pin was 2da32883c514e4ad2a3cd8571e7a7b15, from before Clay voice and brush 1 (#143). It is now 0f94de959cda6f7867f2b5ef0e708fd6.
+  'docs/modules/particle-clay.js': '0f94de959cda6f7867f2b5ef0e708fd6',
   'docs/modules/clay-forms.js': 'dd193fa7b519d4c2a011a346d7993e5a',
   'docs/modules/image-safety.js': '9bd70e5a367228a5c72fc08ab731c881',
   // v-pool-honest-heals-v0.1: notebook was e08a08752b311327ddab56b3c66de77d. Back when Chat was already open keeps the ask.
@@ -227,7 +228,8 @@ Object.keys(locks).forEach(function (rel) {
 });
 var flint = md5('docs/Flint.html');
 if (flint) {
-  assert.ok(flint === '44be124b1183b7d9d060a58632464eff' || flint === '2114c05f9aaece8f6f15f603d0ee5d5d', flint);
+  // before (7ec2668): the line below allowed only 44be124b... or 2114c05f... Polish 1 (#145) put the spiral on every link, so Flint.html is now 9cd325d0d73ad391a05686c5a5152e66.
+  assert.ok(flint === '44be124b1183b7d9d060a58632464eff' || flint === '2114c05f9aaece8f6f15f603d0ee5d5d' || flint === '9cd325d0d73ad391a05686c5a5152e66', flint);
 }
 var trainer = md5('docs/modules/garden-trainer.js');
 if (trainer) {

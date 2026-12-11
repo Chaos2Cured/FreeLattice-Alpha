@@ -49,7 +49,8 @@ assert.ok(/data-garden-galaxy="research"/.test(research), 'research page stays')
 
 // 2. Start here, and larger galaxies / star-map controls with 44px taps.
 assert.ok(/id="garden-start"/.test(index), 'Garden home has Start here');
-assert.ok(/Tap a light to step into a room\. Start here: The Gathering, the Nursery, or Settings\./.test(index), 'plain start line');
+// before (7ec2668): the line below expected 'Tap a light to step into a room.' The Start here hint now says the legend opens rooms (Tree phone polish).
+assert.ok(/Tap a light, or a name in the legend, to open a room\. Start here: The Gathering, the Nursery, or Settings\./.test(index), 'plain start line');
 assert.ok(/#garden-start \{/.test(cssTc), 'start here is styled');
 assert.ok(/#garden-header nav summary/.test(cssTc) && /font-size: 1rem;/.test(cssTc), 'galaxies menu is larger');
 assert.ok(/color: rgba\(220, 228, 242, 0\.92\)/.test(cssTc), 'galaxies menu contrast');
